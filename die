@@ -1,0 +1,104 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dice Roller</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #101827;
+      color: #f4f7ff;
+      font: 16px system-ui, sans-serif;
+    }
+
+    main {
+      width: min(90vw, 420px);
+      padding: 32px;
+      text-align: center;
+      background: #1b2940;
+      border: 1px solid #344766;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px #0005;
+    }
+
+    h1 { margin-top: 0; color: #93c5fd; }
+
+    #die {
+      width: 150px;
+      height: 150px;
+      margin: 24px auto;
+      display: grid;
+      place-items: center;
+      background: #f8fafc;
+      color: #172033;
+      border-radius: 24px;
+      font-size: 90px;
+      font-weight: 800;
+      box-shadow: 0 8px 0 #b7c2d2;
+    }
+
+    #die.rolling { animation: roll .45s ease-in-out; }
+
+    @keyframes roll {
+      0% { transform: rotate(0) scale(1); }
+      50% { transform: rotate(180deg) scale(.75); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    button {
+      padding: 12px 28px;
+      border: 0;
+      border-radius: 12px;
+      background: #3b82f6;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #2563eb; }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    #result { min-height: 24px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🎲 Dice Roller</h1>
+    <p>Press the button to roll a six-sided die.</p>
+    <div id="die" aria-live="polite">⚀</div>
+    <button id="rollButton">Roll the die</button>
+    <p id="result">Ready to roll?</p>
+  </main>
+
+  <script>
+    const die = document.querySelector("#die");
+    const button = document.querySelector("#rollButton");
+    const result = document.querySelector("#result");
+    const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      die.classList.remove("rolling");
+      void die.offsetWidth;
+      die.classList.add("rolling");
+      result.textContent = "Rolling…";
+
+      setTimeout(() => {
+        const roll = Math.floor(Math.random() * 6);
+        die.textContent = faces[roll];
+        result.textContent = `You rolled a ${roll + 1}!`;
+        button.disabled = false;
+      }, 450);
+    });
+  </script>
+</body>
+</html>
+```
